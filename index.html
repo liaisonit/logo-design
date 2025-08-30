@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B.E. Framework</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Comfortaa', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .form-section { display: none; }
+        .form-section.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spinner {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid currentColor;
+            border-right-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        .spinner-small {
+            width: 0.8rem;
+            height: 0.8rem;
+            border-width: 1px;
+        }
+
+        .style-card { transition: all 0.3s ease; cursor: pointer; }
+        .style-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .style-card.selected {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 0 0 3px #f97316;
+        }
+        
+        /* Gradient Blob Animation */
+        .animate-blob {
+            animation: blob 40s infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: -10s;
+        }
+        .animation-delay-4000 {
+            animation-delay: -20s;
+        }
+
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+            33% { transform: translate(50px, -80px) scale(1.1) rotate(40deg); }
+            66% { transform: translate(-40px, 40px) scale(0.9) rotate(-40deg); }
+            100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-300 antialiased">
+    
+    <div class="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden">
+        <div class="absolute -top-20 -left-20 w-[600px] h-[600px] bg-gradient-to-br from-orange-500/20 to-amber-500/20 rounded-3xl filter blur-3xl opacity-60 animate-blob border-2 border-white/5"></div>
+        <div class="absolute -top-20 -right-20 w-[600px] h-[600px] bg-gradient-to-br from-orange-400/20 to-amber-400/20 rounded-3xl filter blur-3xl opacity-60 animate-blob animation-delay-2000 border-2 border-white/5"></div>
+        <div class="absolute -bottom-20 left-20 w-[600px] h-[600px] bg-gradient-to-br from-orange-300/20 to-amber-300/20 rounded-3xl filter blur-3xl opacity-60 animate-blob animation-delay-4000 border-2 border-white/5"></div>
+    </div>
+    
+    <header class="sticky top-0 z-20 w-full bg-black/50 backdrop-blur-xl border-b border-white/10">
+        <div class="w-full px-[3%] py-[1.5%] flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 text-orange-500 flex-shrink-0"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                <h1 class="text-xl font-bold text-white">The B.E. Framework</h1>
+            </div>
+            <div>
+                <a href="mailto:hi@invadecode.ai" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors duration-300">hi@invadecode.ai</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="relative z-10">
+        <main id="main-form" class="container mx-auto max-w-4xl p-4 sm:p-8 mt-8 mb-8 bg-black/50 backdrop-blur-2xl border border-gray-800/50 rounded-xl shadow-2xl shadow-black/20">
+            <form id="logoForm">
+                <!-- Section 1: Core Identity -->
+                <div id="section-1" class="form-section active">
+                    <h2 class="text-xl font-semibold mb-6 border-b border-gray-700 pb-2 text-white flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span>1. Core Identity</span>
+                    </h2>
+                    <div class="grid grid-cols-1 gap-y-7">
+                        <div>
+                            <label for="businessName" class="block text-sm font-medium text-gray-200">Official Business Name <span class="text-red-500">*</span></label>
+                            <input type="text" id="businessName" name="businessName" class="text-sm mt-1 block w-full rounded-md p-2 border bg-white/5 backdrop-blur-lg border-white/10 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm" required>
+                            <p class="text-xs text-gray-400 mt-1">This will be the primary text if you choose a wordmark-style logo.</p>
+                        </div>
+                        <div>
+                            <label for="tagline" class="block text-sm font-medium text-gray-200">Tagline/Slogan (if any)</label>
+                            <input type="text" id="tagline" name="tagline" class="text-sm mt-1 block w-full rounded-md p-2 border bg-white/5 backdrop-blur-lg border-white/10 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm">
+                            <p class="text-xs text-gray-400 mt-1">This text often sits below the logo to communicate your brand's promise.</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <label for="businessDescription" class="block text-sm font-medium text-gray-200">Briefly describe your business <span class="text-red-500">*</span></label>
+                                <button type="button" class="ai-refine-btn text-xs text-orange-400 hover:underline flex items-center gap-1" data-target="businessDescription">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z"/></svg>
+                                    <span>Refine with AI</span>
+                                </button>
+                            </div>
+                            <textarea id="businessDescription" name="businessDescription" rows="4" class="text-sm mt-1 block w-full rounded-md p-2 border bg-white/5 backdrop-blur-lg border-white/10 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm" required></textarea>
+                            <p class="text-xs text-gray-400 mt-1">This gives us context. The more we know, the better we can represent it visually.</p>
+                        </div>
+                        <div>
+                            <label for="businessCategory" class="block text-sm font-medium text-gray-200">What is your business category? <span class="text-red-500">*</span></label>
+                            <input type="text" id="businessCategory" name="businessCategory" placeholder="e.g., Technology, Fashion, Food & Beverage" class="text-sm mt-1 block w-full rounded-md p-2 border bg-white/5 backdrop-blur-lg border-white/10 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm" required>
+                            <p class="text-xs text-gray-400 mt-1">This helps us understand your industry's visual trends and standards.</p>
+                        </div>
+                        <div>
+                             <div class="flex justify-between items-center">
+                                <label for="targetAudience" class="block text-sm font-medium text-gray-200">Who is your target audience? <span class="text-red-500">*</span></label>
+                                <button type="button" class="ai-refine-btn text-xs text-orange-400 hover:underline flex items-center gap-1" data-target="targetAudience">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z"/></svg>
+                                    <span>Refine with AI</span>
+                                </button>
+                            </div>
+                            <textarea id="targetAudience" name="targetAudience" rows="3" placeholder="e.g., Demographics, interests, behaviors" class="text-sm mt-1 block w-full rounded-md p-2 border bg-white/5 backdrop-blur-lg border-white/10 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm" required></textarea>
+                            <p class="text-xs text-gray-400 mt-1">Knowing your audience helps us choose colors and styles that will resonate with them.</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <label for="competitors" class="block text-sm font-medium text-gray-200">Who are your main competitors?</label>
+                                <button type="button" class="ai-suggest-btn text-xs text-orange-400 hover:underline flex items-center gap-1" data-target="competitors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z"/></svg>
+                                    <span>Suggest with AI</span>
+                                </button>
+                            </div>
+                            <input type="text" id="competitors" name="competitors" placeholder="e.g., Competitor A, Competitor B" class="text-sm mt-1 block w-full rounded-md p-2 border bg-white/5 backdrop-blur-lg border-white/10 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm">
+                            <p class="text-xs text-gray-400 mt-1">Understanding the competitive landscape helps us create a logo that stands out.</p>
+                        </div>
+                         <div>
+                             <div class="flex justify-between items-center">
+                                <label for="usp" class="block text-sm font-medium text-gray-200">What makes your business unique? (Your USP) <span class="text-red-500">*</span></label>
+                                <button type="button" class="ai-refine-btn text-xs text-orange-400 hover:underline flex items-center gap-1" data-target="usp">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z"/></svg>
+                                    <span>Refine with AI</span>
+                                </button>
+                            </div>
+                            <textarea id="usp" name="usp" rows="3" class="text-sm mt-1 block w-full rounded-md p-2 border bg-white/5 backdrop-blur-lg border-white/10 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm" required></textarea>
+                            <p class="text-xs text-gray-400 mt-1">This is the core idea we want the logo to communicate about your brand.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Brand Personality -->
+                <div id="section-2" class="form-section">
+                    <h2 class="text-2xl font-semibold mb-6 border-b border-gray-700 pb-2 text-white flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 2a3.12 3.12 0 0 1 3 3.99V12a3 3 0 1 1-6 0V5.99A3.12 3.12 0 0 1 12 2z"/><path d="M12 19c-3.33 0-5-2.67-5-6v-1a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1c0 3.33-1.67 6-5 6z"/><path d="M12 12v7"/></svg>
+                        <span>2. Brand Personality</span>
+                    </h2>
+                    <div class="text-center mb-8 p-4 bg-black/40 backdrop-blur-sm border border-white/10 rounded-lg">
+                        <p class="text-sm text-gray-300 mb-3">Struggling to put it into words? Let our AI help you out.</p>
+                        <button type="button" id="geminiAnalyzeBtn" class="bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold py-2 px-4 rounded-lg hover:opacity-90 transition-all shadow-md hover:shadow-lg shadow-orange-500/30 inline-flex items-center gap-2">
+                           <span id="geminiBtnText" class="flex items-center gap-2">
+                               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z"/></svg>
+                               <span>Analyze Brand Personality</span>
+                           </span>
+                           <span id="geminiSpinner" class="spinner hidden"></span>
+                        </button>
+                        <p class="text-xs text-gray-500 mt-2">Uses your business description from Section 1 to suggest a personality.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-y-7">
+                         <div>
+                            <label for="brandAdjectives" class="block text-sm font-medium text-gray-200">Describe your brand in 3-5 adjectives <span class="text-red-500">*</span></label>
+                            <input type="text" id="brandAdjectives" name="brandAdjectives" placeholder="e.g., Modern, Classic, Fun, Serious, Luxurious" class="text-sm mt-1 block w-full rounded-md p-2 border bg-white/5 backdrop-blur-lg border-white/10 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm" required>
+                            <p class="text-xs text-gray-400 mt-1">These words act as a guide for the visual tone of the logo.</p>
+                        </div>
+                        <div>
+                             <div class="flex justify-between items-center">
+                                <label for="brandMood" class="block text-sm font-medium text-gray-200">What is the overall feeling you want your brand to evoke? <span class="text-red-500">*</span></label>
+                                <button type="button" class="ai-refine-btn text-xs text-orange-400 hover:underline flex items-center gap-1" data-target="brandMood">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z"/></svg>
+                                    <span>Refine with AI</span>
+                                </button>
+                            </div>
+                            <textarea id="brandMood" name="brandMood" rows="3" class="text-sm mt-1 block w-full rounded-md p-2 border bg-white/5 backdrop-blur-lg border-white/10 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm" required></textarea>
+                            <p class="text-xs text-gray-400 mt-1">This helps us understand the emotional connection you want to build with customers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Visual Style -->
+                <div id="section-3" class="form-section">
+                    <h2 class="text-2xl font-semibold mb-2 text-white flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                        <span>3. Visual Direction</span>
+                    </h2>
+                    <p class="text-sm text-gray-400 mb-6">Click on a style that best represents what you're looking for. This gives us a great starting point.</p>
+                    <input type="hidden" id="logoStyle" name="logoStyle" value="">
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-8">
+                        <div class="style-card border border-gray-700 rounded-lg p-3 text-center bg-black/20 backdrop-blur-sm" data-value="Wordmark">
+                            <img src="https://placehold.co/400x300/000000/ffffff?text=Wordmark" alt="Wordmark Logo Style" class="rounded-md mb-2 w-full h-auto object-cover">
+                            <h3 class="font-semibold text-sm text-white">Wordmark</h3>
+                            <p class="text-xs text-gray-400">e.g., Google, Coca-Cola</p>
+                        </div>
+                        <div class="style-card border border-gray-700 rounded-lg p-3 text-center bg-black/20 backdrop-blur-sm" data-value="Lettermark">
+                            <img src="https://placehold.co/400x300/000000/ffffff?text=Lettermark" alt="Lettermark Logo Style" class="rounded-md mb-2 w-full h-auto object-cover">
+                            <h3 class="font-semibold text-sm text-white">Lettermark</h3>
+                            <p class="text-xs text-gray-400">e.g., HBO, NASA</p>
+                        </div>
+                        <div class="style-card border border-gray-700 rounded-lg p-3 text-center bg-black/20 backdrop-blur-sm" data-value="Pictorial Mark">
+                            <img src="https://placehold.co/400x300/000000/ffffff?text=Pictorial+Mark" alt="Pictorial Mark Logo Style" class="rounded-md mb-2 w-full h-auto object-cover">
+                            <h3 class="font-semibold text-sm text-white">Pictorial Mark</h3>
+                            <p class="text-xs text-gray-400">e.g., Apple, Twitter</p>
+                        </div>
+                        <div class="style-card border border-gray-700 rounded-lg p-3 text-center bg-black/20 backdrop-blur-sm" data-value="Abstract Mark">
+                            <img src="https://placehold.co/400x300/000000/ffffff?text=Abstract+Mark" alt="Abstract Mark Logo Style" class="rounded-md mb-2 w-full h-auto object-cover">
+                            <h3 class="font-semibold text-sm text-white">Abstract Mark</h3>
+                            <p class="text-xs text-gray-400">e.g., Nike, Pepsi</p>
+                        </div>
+                        <div class="style-card border border-gray-700 rounded-lg p-3 text-center bg-black/20 backdrop-blur-sm" data-value="Combination Mark">
+                             <img src="https://placehold.co/400x300/000000/ffffff?text=Combination" alt="Combination Mark Logo Style" class="rounded-md mb-2 w-full h-auto object-cover">
+                            <h3 class="font-semibold text-sm text-white">Combination Mark</h3>
+                            <p class="text-xs text-gray-400">e.g., Burger King</p>
+                        </div>
+                        <div class="style-card border border-gray-700 rounded-lg p-3 text-center bg-black/20 backdrop-blur-sm" data-value="Emblem">
+                            <img src="https://placehold.co/400x300/000000/ffffff?text=Emblem" alt="Emblem Logo Style" class="rounded-md mb-2 w-full h-auto object-cover">
+                            <h3 class="font-semibold text-sm text-white">Emblem</h3>
+                            <p class="text-xs text-gray-400">e.g., Starbucks</p>
+                        </div>
+                    </div>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-y-7 gap-x-4">
+                        <div>
+                            <label for="colors" class="block text-sm font-medium text-gray-200">Any specific colors you'd like to use?</label>
+                            <input type="text" id="colors" name="colors" class="text-sm mt-1 block w-full rounded-md p-2 border bg-black/40 backdrop-blur-sm border-gray-700 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm">
+                            <p class="text-xs text-gray-400 mt-1">Colors have meaning. Tell us what you like and why (e.g., "Blue for trust").</p>
+                        </div>
+                        <div>
+                            <label for="avoidColors" class="block text-sm font-medium text-gray-200">Any colors to absolutely avoid?</label>
+                            <input type="text" id="avoidColors" name="avoidColors" class="text-sm mt-1 block w-full rounded-md p-2 border bg-black/40 backdrop-blur-sm border-gray-700 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm">
+                            <p class="text-xs text-gray-400 mt-1">This is just as important. It helps us narrow down the options.</p>
+                        </div>
+                    </div>
+                    <div class="mt-7">
+                        <div class="flex justify-between items-center">
+                            <label for="logoInspiration" class="block text-sm font-medium text-gray-200">Share links to 2-3 logos you admire.</label>
+                            <button type="button" class="ai-refine-btn text-xs text-orange-400 hover:underline flex items-center gap-1" data-target="logoInspiration">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z"/></svg>
+                                <span>Refine with AI</span>
+                            </button>
+                        </div>
+                        <textarea id="logoInspiration" name="logoInspiration" placeholder="e.g., www.apple.com - I like its simplicity." rows="3" class="text-sm mt-1 block w-full rounded-md p-2 border bg-black/40 backdrop-blur-sm border-gray-700 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm"></textarea>
+                            <p class="text-xs text-gray-400 mt-1">This helps us understand your personal taste and visual preferences.</p>
+                    </div>
+                </div>
+
+                <!-- Section 4: Final Details -->
+                <div id="section-4" class="form-section">
+                    <h2 class="text-2xl font-semibold mb-6 border-b border-gray-700 pb-2 text-white flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2v5Z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2Z"/></svg>
+                        <span>4. Final Details</span>
+                    </h2>
+                    <div class="grid grid-cols-1 gap-y-7">
+                        <div>
+                            <label for="logoUsage" class="block text-sm font-medium text-gray-200">Where will this logo primarily be used? <span class="text-red-500">*</span></label>
+                             <input type="text" id="logoUsage" name="logoUsage" placeholder="e.g., Website, Social Media, Print, Merchandise" class="text-sm mt-1 block w-full rounded-md p-2 border bg-black/40 backdrop-blur-sm border-gray-700 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm" required>
+                             <p class="text-xs text-gray-400 mt-1">This determines the logo's required variations, size, and complexity.</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <label for="otherIdeas" class="block text-sm font-medium text-gray-200">Any other ideas, concepts, or symbols to explore?</label>
+                                <button type="button" class="ai-refine-btn text-xs text-orange-400 hover:underline flex items-center gap-1" data-target="otherIdeas">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z"/></svg>
+                                    <span>Refine with AI</span>
+                                </button>
+                            </div>
+                            <textarea id="otherIdeas" name="otherIdeas" rows="4" class="text-sm mt-1 block w-full rounded-md p-2 border bg-black/40 backdrop-blur-sm border-gray-700 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm"></textarea>
+                            <p class="text-xs text-gray-400 mt-1">Don't hold back! Any final thoughts or inspirations are welcome here.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-y-7 gap-x-4">
+                            <div>
+                                <label for="contactName" class="block text-sm font-medium text-gray-200">Your Name <span class="text-red-500">*</span></label>
+                                <input type="text" id="contactName" name="contactName" class="text-sm mt-1 block w-full rounded-md p-2 border bg-black/40 backdrop-blur-sm border-gray-700 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm" required>
+                            </div>
+                            <div>
+                                <label for="contactEmail" class="block text-sm font-medium text-gray-200">Your Email <span class="text-red-500">*</span></label>
+                                <input type="email" id="contactEmail" name="contactEmail" class="text-sm mt-1 block w-full rounded-md p-2 border bg-black/40 backdrop-blur-sm border-gray-700 text-gray-300 focus:ring-orange-500 focus:border-orange-500 placeholder:text-sm" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="mt-8 pt-5 border-t border-gray-700">
+                    <div class="flex justify-between">
+                        <button type="button" id="prevBtn" class="bg-gray-600 text-gray-200 font-bold py-2 px-6 rounded-lg hover:bg-gray-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all" disabled>Previous</button>
+                        <button type="button" id="nextBtn" class="bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold py-2 px-6 rounded-lg hover:opacity-90 transition-all shadow-lg shadow-orange-500/20">Next</button>
+                        <button type="submit" id="submitBtn" class="bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold py-2 px-6 rounded-lg hover:opacity-90 transition-all shadow-lg shadow-orange-500/20 hidden">Submit Framework</button>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="mt-6 text-center">
+                 <p class="text-sm text-gray-500">Disclaimer: The information you provide will be used solely for the purpose of designing your logo and will be kept confidential.</p>
+            </div>
+            
+            <div id="message" class="mt-4 text-center"></div>
+        </main>
+
+        <footer class="text-center p-8 text-sm text-gray-400">
+             © 2025 The B.E. (Brand Essence) Framework by InvadeCode AI • Crafted with lot of ♥ by AM • Powered by <a href="http://no-nonsence.com" target="_blank" class="hover:underline text-orange-500">No-Nonsence</a>
+        </footer>
+    </div>
+    
+    <div id="progress-indicator" class="fixed bottom-0 left-0 z-30 w-full h-1.5 bg-gray-700">
+        <div id="real-time-progress-bar" class="h-full bg-gradient-to-r from-orange-500 to-amber-500" style="width: 0%; transition: width 0.5s ease-out;"></div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Form Navigation Logic ---
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            const form = document.getElementById('logoForm');
+            const messageDiv = document.getElementById('message');
+            const sections = Array.from(document.querySelectorAll('.form-section'));
+            const logoStyleCards = document.querySelectorAll('.style-card');
+            const logoStyleInput = document.getElementById('logoStyle');
+            
+            // --- Real-time Progress Bar Elements ---
+            const realTimeProgressBar = document.getElementById('real-time-progress-bar');
+            const requiredInputs = Array.from(form.querySelectorAll('[required]'));
+            const totalRequired = requiredInputs.length;
+
+            // --- Gemini API Elements ---
+            const geminiAnalyzeBtn = document.getElementById('geminiAnalyzeBtn');
+            const geminiBtnText = document.getElementById('geminiBtnText');
+            const geminiSpinner = document.getElementById('geminiSpinner');
+            const refineTextBtns = document.querySelectorAll('.ai-refine-btn');
+            const suggestBtns = document.querySelectorAll('.ai-suggest-btn');
+            
+            const businessDescriptionInput = document.getElementById('businessDescription');
+            const brandAdjectivesInput = document.getElementById('brandAdjectives');
+            const brandMoodInput = document.getElementById('brandMood');
+
+            // Configuration
+            const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw28GMWqaRKdKbz9Pw-N-GkPOvQSEhYQpq5at4oy-BjPVDNyxhN-q9he_tm9yfWDWi14Q/exec';
+            const GEMINI_API_KEY = "AIzaSyDaF6WIM0-IHtf0eOfwlUzjoLL1O4EBE8w";
+
+            let currentSection = 0;
+            const totalSections = sections.length;
+
+            const updateButtons = () => {
+                prevBtn.disabled = currentSection === 0;
+                if (currentSection === totalSections - 1) {
+                    nextBtn.classList.add('hidden');
+                    submitBtn.classList.remove('hidden');
+                } else {
+                    nextBtn.classList.remove('hidden');
+                    submitBtn.classList.add('hidden');
+                }
+            };
+
+            const goToSection = (sectionIndex) => {
+                sections[currentSection].classList.remove('active');
+                currentSection = sectionIndex;
+                sections[currentSection].classList.add('active');
+                updateButtons();
+            };
+
+             const updateRealTimeProgress = () => {
+                let completedCount = 0;
+                requiredInputs.forEach(input => {
+                    if (input.type === 'hidden') {
+                        if (input.value.trim() !== '') completedCount++;
+                    } else if (input.value.trim() !== '') {
+                        completedCount++;
+                    }
+                });
+
+                const percentage = totalRequired > 0 ? Math.round((completedCount / totalRequired) * 100) : 0;
+                
+                if (realTimeProgressBar) {
+                    realTimeProgressBar.style.width = `${percentage}%`;
+                }
+            };
+            
+            const validateSection = () => {
+                const currentFields = sections[currentSection].querySelectorAll('[required]');
+                let allValid = true;
+                currentFields.forEach(field => {
+                    const errorClass = 'border-red-500';
+                    if (!field.value.trim()) {
+                        field.classList.add(errorClass);
+                        allValid = false;
+                    } else {
+                        field.classList.remove(errorClass);
+                    }
+                });
+
+                if (currentSection === 2 && !logoStyleInput.value) {
+                     messageDiv.innerHTML = `<p class="text-red-500">Please select a logo style.</p>`;
+                     setTimeout(() => messageDiv.innerHTML = '', 3000);
+                     return false;
+                }
+
+                if (!allValid) {
+                     messageDiv.innerHTML = `<p class="text-red-500">Please fill out all required fields marked with *</p>`;
+                     setTimeout(() => messageDiv.innerHTML = '', 3000);
+                }
+                return allValid;
+            };
+
+            nextBtn.addEventListener('click', () => {
+                if (validateSection() && currentSection < totalSections - 1) {
+                    goToSection(currentSection + 1);
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSection > 0) {
+                    goToSection(currentSection - 1);
+                }
+            });
+            
+            logoStyleCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    logoStyleCards.forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                    logoStyleInput.value = card.dataset.value;
+                    // Manually trigger progress update for this hidden input
+                    updateRealTimeProgress();
+                });
+            });
+
+            // Add event listeners to all required fields for real-time updates
+            requiredInputs.forEach(input => {
+                if (input.type !== 'hidden') { // The hidden input is handled by the style card click
+                    input.addEventListener('input', updateRealTimeProgress);
+                }
+            });
+            
+            // --- Gemini API Logic ---
+            const callGemini = async (payload) => {
+                 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${GEMINI_API_KEY}`;
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status} ${response.statusText}`);
+                }
+                return response.json();
+            };
+            
+            // AI Personality Analysis
+            if (geminiAnalyzeBtn) {
+                geminiAnalyzeBtn.addEventListener('click', async () => {
+                    const businessDescription = businessDescriptionInput.value;
+                    if (!businessDescription.trim()) {
+                        messageDiv.innerHTML = `<p class="text-red-500">Please describe your business in Section 1 first.</p>`;
+                        setTimeout(() => messageDiv.innerHTML = '', 3000);
+                        return;
+                    }
+                    
+                    const btnTextSpan = geminiBtnText.querySelector('span');
+                    btnTextSpan.textContent = 'Analyzing...';
+                    geminiSpinner.classList.remove('hidden');
+                    geminiAnalyzeBtn.disabled = true;
+
+                    const payload = {
+                        contents: [{ parts: [{ text: `Here is the business description: "${businessDescription}"` }] }],
+                        systemInstruction: { parts: [{ text: "You are a brand strategist. Based on the business description, provide a JSON object with two keys: 'adjectives' (a string of 3-5 comma-separated adjectives) and 'mood' (a short paragraph describing the brand's desired mood)." }] },
+                        generationConfig: {
+                            responseMimeType: "application/json",
+                            responseSchema: { type: "OBJECT", properties: { "adjectives": { "type": "STRING" }, "mood": { "type": "STRING" } }, required: ["adjectives", "mood"] }
+                        }
+                    };
+                    
+                    try {
+                        const result = await callGemini(payload);
+                        const part = result.candidates?.[0]?.content?.parts?.[0];
+                        if (part?.text) {
+                            const parsedJson = JSON.parse(part.text);
+                            brandAdjectivesInput.value = parsedJson.adjectives || '';
+                            brandMoodInput.value = parsedJson.mood || '';
+                            updateRealTimeProgress(); // Update progress after AI fills fields
+                            messageDiv.innerHTML = `<p class="text-green-500">✨ Brand personality analysis complete!</p>`;
+                        } else { throw new Error("Could not parse the AI response."); }
+                    } catch (error) {
+                        console.error('Gemini API Error:', error);
+                        messageDiv.innerHTML = `<p class="text-red-500">Error: ${error.message}</p>`;
+                    } finally {
+                        btnTextSpan.textContent = 'Analyze Brand Personality';
+                        geminiSpinner.classList.add('hidden');
+                        geminiAnalyzeBtn.disabled = false;
+                        setTimeout(() => messageDiv.innerHTML = '', 4000);
+                    }
+                });
+            }
+
+            // AI Text Refinement
+            refineTextBtns.forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const targetId = btn.dataset.target;
+                    const inputEl = document.getElementById(targetId);
+                    const originalText = inputEl.value;
+
+                    if (!originalText.trim()) {
+                        messageDiv.innerHTML = `<p class="text-red-500">Please write some text first.</p>`;
+                        setTimeout(() => messageDiv.innerHTML = '', 3000);
+                        return;
+                    }
+
+                    const originalBtnContent = btn.innerHTML;
+                    btn.innerHTML = '<span class="spinner spinner-small"></span>';
+                    btn.disabled = true;
+                    
+                    const payload = {
+                        contents: [{ parts: [{ text: `Refine this text for a brand discovery document, making it clearer and more professional:\n\n"${originalText}"` }] }],
+                        systemInstruction: { parts: [{ text: "You are an expert brand strategist and copywriter. Refine the provided text to be clearer, more professional, and impactful. Return only the refined text, without any conversational filler or introductions." }] }
+                    };
+
+                    try {
+                        const result = await callGemini(payload);
+                        const refinedText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (refinedText) {
+                            inputEl.value = refinedText.trim();
+                            updateRealTimeProgress();
+                        } else { throw new Error("Could not get refined text from AI."); }
+                    } catch (error) {
+                        console.error('Gemini API Error:', error);
+                        messageDiv.innerHTML = `<p class="text-red-500">Error: ${error.message}</p>`;
+                        setTimeout(() => messageDiv.innerHTML = '', 4000);
+                    } finally {
+                        btn.innerHTML = originalBtnContent;
+                        btn.disabled = false;
+                    }
+                });
+            });
+
+             // AI Competitor Suggestion
+            suggestBtns.forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const targetId = btn.dataset.target;
+                    const inputField = document.getElementById(targetId);
+                    
+                    const businessDescription = businessDescriptionInput.value;
+                    if (!businessDescription.trim()) {
+                        messageDiv.innerHTML = `<p class="text-red-500">Please describe your business first.</p>`;
+                        setTimeout(() => messageDiv.innerHTML = '', 3000);
+                        return;
+                    }
+
+                    const originalBtnContent = btn.innerHTML;
+                    btn.innerHTML = '<span class="spinner spinner-small"></span>';
+                    btn.disabled = true;
+                    
+                    const payload = {
+                        contents: [{ parts: [{ text: `Based on the following business description, list 3-5 potential main competitors. Return only a comma-separated string of the company names, with no introduction or extra text.\n\nDescription: "${businessDescription}"` }] }],
+                        systemInstruction: { parts: [{ text: "You are a market research analyst. Provide a comma-separated list of potential competitors based on the user's business description." }] }
+                    };
+
+                    try {
+                        const result = await callGemini(payload);
+                        const suggestedText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (suggestedText) {
+                            inputField.value = suggestedText.trim();
+                            updateRealTimeProgress();
+                        } else { throw new Error("Could not get suggestions from AI."); }
+                    } catch (error) {
+                        console.error('Gemini API Error:', error);
+                        messageDiv.innerHTML = `<p class="text-red-500">Error: ${error.message}</p>`;
+                        setTimeout(() => messageDiv.innerHTML = '', 4000);
+                    } finally {
+                        btn.innerHTML = originalBtnContent;
+                        btn.disabled = false;
+                    }
+                });
+            });
+
+            // --- Form Submission Logic ---
+            let submittedData = {};
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!validateSection()) return;
+                
+                if (SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE' || !SCRIPT_URL) {
+                    messageDiv.innerHTML = `<p class="text-red-500 font-bold">Error: Google Apps Script URL is not configured.</p>`;
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner"></span> Submitting...';
+                
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+                submittedData = data;
+
+                fetch(SCRIPT_URL, { method: 'POST', mode: 'cors', cache: 'no-cache', headers: { 'Content-Type': 'application/json' }, redirect: 'follow', body: JSON.stringify(data) })
+                .then(res => res.json())
+                .then(response => {
+                    if(response.result === 'success') {
+                        document.querySelector('#main-form').innerHTML = `
+                            <div class="text-center">
+                                <h2 class="text-3xl font-bold text-green-500 mb-4">Thank You!</h2>
+                                <p class="text-gray-300">Your Brand Essence Framework has been submitted.</p>
+                                <p class="text-gray-400 mt-2 mb-6">We will be in touch with you shortly.</p>
+                                <button id="downloadBtn" class="bg-orange-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-orange-600 transition-all">Download Summary</button>
+                            </div>
+                        `;
+                        document.getElementById('downloadBtn').addEventListener('click', () => downloadSummary(submittedData));
+                    } else { throw new Error(response.message || 'Unknown error occurred.'); }
+                })
+                .catch(error => {
+                    console.error('Error!', error);
+                    messageDiv.innerHTML = `<p class="text-red-500 font-bold">An error occurred: ${error.message}.</p>`;
+                    if (submitBtn) {
+                       submitBtn.innerHTML = '<span>Submit Framework</span>';
+                       submitBtn.disabled = false;
+                    }
+                });
+            });
+
+            const downloadSummary = (data) => {
+                let summaryContent = "The B.E. Framework Submission\n================================\n\n";
+                for (const key in data) {
+                    const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+                    summaryContent += `${label}:\n${data[key] || 'Not provided'}\n\n`;
+                }
+
+                const blob = new Blob([summaryContent], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Brand-Essence-Framework-Summary.txt';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            };
+
+            updateButtons();
+            updateRealTimeProgress(); // Initial call to set progress
+        });
+    </script>
+</body>
+</html>
+
